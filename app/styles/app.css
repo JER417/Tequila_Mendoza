@@ -1,0 +1,116 @@
+/* app/styles/app.css */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@200;300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Variables globales ─────────────────────────────────── */
+:root {
+  --gold:       #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dark:  #A07830;
+  --obsidian:   #0a0a0a;
+  --surface:    #111111;
+  --surface-2:  #1a1a1a;
+  --cream:      #f0ead8;
+  --cream-muted:#c5b89a;
+}
+
+/* ─── Reset base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--obsidian);
+  color: var(--cream);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Textura de grano ───────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -100%;
+  width: 300%;
+  height: 300%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain 0.4s steps(1) infinite;
+}
+
+/* ─── Shimmer text ───────────────────────────────────────── */
+.text-shimmer {
+  background: linear-gradient(90deg,
+    var(--gold-dark) 0%,
+    var(--gold-light) 30%,
+    var(--gold) 50%,
+    var(--gold-light) 70%,
+    var(--gold-dark) 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+/* ─── Art deco divider ───────────────────────────────────── */
+.deco-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+}
+.deco-line::before,
+.deco-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ─── Corner brackets art deco ───────────────────────────── */
+.deco-frame {
+  position: relative;
+}
+.deco-frame::before,
+.deco-frame::after,
+.deco-frame > span::before,
+.deco-frame > span::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.6;
+}
+.deco-frame::before  { top: 0; left: 0;  border-width: 1px 0 0 1px; }
+.deco-frame::after   { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.deco-frame > span::before { bottom: 0; left: 0;  border-width: 0 0 1px 1px; }
+.deco-frame > span::after  { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); }
+
+/* ─── Selección ──────────────────────────────────────────── */
+::selection { background: var(--gold); color: var(--obsidian); }
+
+/* ─── Focus ──────────────────────────────────────────────── */
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+/* ─── Prose rich text ────────────────────────────────────── */
+.luxury-prose h1, .luxury-prose h2, .luxury-prose h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+}
+.luxury-prose p { line-height: 1.9; color: var(--cream-muted); }
+.luxury-prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
